@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react'
-import logo from './logo.svg';
 import './App.css';
 import {BrowserRouter as Router, Routes, Route, Navigate} from 'react-router-dom'
 import Login from './components/Login/Login';
@@ -44,12 +43,13 @@ function App() {
 
 
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL || undefined}>
       <Routes>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/Signup' element={<Signup/>}/>
+        <Route path='/signup' element={<Signup/>}/>
         <Route path='/home' element={<PrivateRoute user={user} handleLogout={handleLogout} />} />
         <Route index element={<Navigate to="/login" />} />
+        <Route path='*' element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>
   );
